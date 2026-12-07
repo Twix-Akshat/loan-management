@@ -1,0 +1,23 @@
+﻿# Maven build output
+target/
+bin/
+
+# Eclipse local files
+.classpath
+.project
+.settings/
+
+# Other IDEs and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local secrets: never commit
+.env
+*.local.properties
+!.env.example
