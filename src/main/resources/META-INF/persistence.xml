@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.1"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+               https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+
+  <persistence-unit name="loanPU" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+    <class>com.loanmanagement.model.Client</class>
+    <class>com.loanmanagement.model.Loan</class>
+    <class>com.loanmanagement.model.Payment</class>
+    <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+    <properties>
+      <property name="jakarta.persistence.jdbc.driver"
+                value="org.postgresql.Driver"/>
+      <property name="jakarta.persistence.jdbc.url"
+                value="jdbc:postgresql://localhost:5432/loan_management"/>
+      <!-- user and password are injected from DB_USER / DB_PASSWORD by JpaUtil -->
+      <property name="hibernate.hbm2ddl.auto" value="validate"/>
+      <property name="hibernate.show_sql" value="true"/>
+      <property name="hibernate.format_sql" value="true"/>
+    </properties>
+  </persistence-unit>
+</persistence>
